@@ -52,15 +52,47 @@ export class ContaController implements ContaRepository{
                 " não foi encontrada", colors.reset);
         }
     }
-    sacar(numero: number, valor: number): void {
-        throw new Error("Method not implemented.");
+    public sacar(numero: number, valor: number): void {
+        let conta = this.buscaNoArray(numero);
+
+        if(conta != null){
+            if(conta.sacar(valor) == true){
+            console.log(colors.fg.green, "\nSaque de R$ " + valor +
+                 " realizado com sucesso na Conta número: " + numero, colors.reset);
+        }else{
+            console.log(colors.fg.red, "\nA Conta numero: " + numero +
+                " não foi encontrada ", colors.reset);
+        }
+    }
     }
     depositar(numero: number, valor: number): void {
-        throw new Error("Method not implemented.");
+        let conta = this.buscaNoArray(numero);
+
+        if(conta != null){
+            conta.depositar(valor);
+            console.log(colors.fg.green, "\nDeposito na Conta número: " + numero +
+                " realizado com sucesso (R$ " + valor + ")", colors.reset);
+        }else{
+            console.log(colors.fg.red, "\nA Conta número: " + numero +
+                " não foi encontrada", colors.reset);
+        }
     }
     transferir(numeroOrigem: number, numeroDestino: number, valor: number): void {
-        throw new Error("Method not implemented.");
+        let contaOrigem = this.buscaNoArray(numeroOrigem);
+        let contaDestino = this.buscaNoArray(numeroDestino);
+
+        if(contaOrigem != null && contaDestino != null){
+            if(contaOrigem.sacar(valor) == true){
+                contaDestino.depositar(valor);
+                console.log(colors.fg.green, "\nTransferência da Conta numero " + numeroOrigem +
+                     " para a Conta numero: " + numeroDestino +
+                      " foi efetuada com sucesso", colors.reset);
+            }
+    }else{
+        console.log(colors.fg.red, "\nA Conta número: " + numeroOrigem +
+            " e/ou a Conta número: " + numeroDestino + " não foi encontrada", colors.reset);
     }
+}
     public gerarNumero(): number{
         return ++ this.numero;
     }
