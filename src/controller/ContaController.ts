@@ -9,8 +9,15 @@ export class ContaController implements ContaRepository{
 
 
     procurarPorNumero(numero: number): void {
-        throw new Error("Method not implemented.");
-    }
+        let buscaConta = this.buscaNoArray(numero);
+
+        if (buscaConta != null){
+            buscaConta.visualizar();
+        }else{
+            console.log(colors.fg.red, "\nA Conta número: " + numero +
+                " não foi encontrada", colors.reset);
+        }
+}
     listarTodas(): void {
         for (let conta of this.listaContas){
             conta.visualizar()
@@ -22,10 +29,28 @@ export class ContaController implements ContaRepository{
             " foi criada com sucesso", colors.reset);
     }
     atualizar(conta: Conta): void {
-        throw new Error("Method not implemented.");
+        let buscaConta = this.buscaNoArray(conta.numero);
+
+        if(buscaConta != null){
+            this.listaContas[this.listaContas.indexOf(buscaConta)] = conta;
+            console.log(colors.fg.green, "\nA Conta número: " + conta.numero +
+                " foi atualizada com sucesso", colors.reset);
+        }else{
+            console.log(colors.fg.red, "\nA Conta número: " + conta.numero +
+                " não foi encontrada", colors.reset);
+        }
     }
     deletar(numero: number): void {
-        throw new Error("Method not implemented.");
+        let buscaConta = this.buscaNoArray(numero);
+
+        if(buscaConta != null){
+            this.listaContas.splice(this.listaContas.indexOf(buscaConta), 1);
+            console.log(colors.fg.green, "\nA Conta número: " + numero +
+                " foi deletada com sucesso", colors.reset);
+        }else{
+            console.log(colors.fg.red, "\nA Conta número: " + numero +
+                " não foi encontrada", colors.reset);
+        }
     }
     sacar(numero: number, valor: number): void {
         throw new Error("Method not implemented.");
@@ -39,5 +64,12 @@ export class ContaController implements ContaRepository{
     public gerarNumero(): number{
         return ++ this.numero;
     }
-    
+
+    public buscaNoArray(numero: number): Conta | null{
+        for (let conta of this.listaContas){
+            if (conta.numero === numero)
+                return conta;
+        }
+        return null;
+    }
 }
